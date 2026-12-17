@@ -1,6 +1,10 @@
 # This workflow is triggered when a GitHub release is created.
 # It can also be run manually to re-publish to PyPI in case it failed for some reason.
 # You can run this workflow by navigating to https://www.github.com/ArcadeAI/arcade-py/actions/workflows/publish-pypi.yml
+#
+# Publishing uses PyPI trusted publishing (OIDC), so no PYPI_TOKEN secret is used.
+# The arcadepy project's trusted publisher on pypi.org must name this repository,
+# this workflow file (publish-pypi.yml) and the `pypi` environment.
 name: Publish PyPI
 on:
   workflow_dispatch:
@@ -12,6 +16,12 @@ jobs:
   publish:
     name: publish
     runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/arcadepy
+    permissions:
+      contents: read
+      id-token: write # mandatory for PyPI trusted publishing
 
     steps:
       - uses: actions/checkout@v4
@@ -19,13 +29,15 @@ jobs:
       - name: Install Rye
         run: |
           curl -sSf https://rye.astral.sh/get | bash
-          echo "$HOME/.rye/shims" >> $GITHUB_PATH
+          echo "$HOME/.rye/shims" >> "$GITHUB_PATH"
         env:
           RYE_VERSION: '0.44.0'
           RYE_INSTALL_OPTION: '--yes'
 
-      - name: Publish to PyPI
+      - name: Build distributions
         run: |
-          bash ./bin/publish-pypi
-        env:
-          PYPI_TOKEN: ${{ secrets.ARCADE_PYPI_TOKEN || secrets.PYPI_TOKEN }}
+          mkdir -p dist
+          rye build --clean
+
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
