@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.10.1 (2026-12-29)
+
+Full Changelog: [v1.10.0...v1.10.1](https://github.com/ArcadeAI/arcade-py/compare/v1.10.0...v1.10.1)
+
+### Bug Fixes
+
+* encode path parameters ([#160](https://github.com/ArcadeAI/arcade-py/issues/160)) ([bb634a5](https://github.com/ArcadeAI/arcade-py/commit/bb634a597146d9a9f5d77246a07dee3b38798ecc))
+
 ## 1.10.0 (2025-11-06)
 
 Full Changelog: [v1.9.0...v1.10.0](https://github.com/ArcadeAI/arcade-py/compare/v1.9.0...v1.10.0)
