@@ -4,6 +4,7 @@ from typing import Any
 
 import pytest
 
+from arcadepy._qs import Querystring
 from arcadepy._utils._path import path_template
 
 
@@ -58,6 +59,13 @@ from arcadepy._utils._path import path_template
 )
 def test_interpolation(template: str, kwargs: dict[str, Any], expected: str) -> None:
     assert path_template(template, **kwargs) == expected
+
+
+def test_plus_in_query_round_trips() -> None:
+    # query parsers read a literal `+` as a space, so it has to be encoded
+    url = path_template("/items?q={v}", v="C++")
+    assert url == "/items?q=C%2B%2B"
+    assert Querystring().parse(url.split("?", 1)[1]) == {"q": ["C++"]}
 
 
 def test_missing_kwarg_raises_key_error() -> None:
