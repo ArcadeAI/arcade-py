@@ -2,9 +2,7 @@
 
 errors=()
 
-if [ -z "${PYPI_TOKEN}" ]; then
-  errors+=("The PYPI_TOKEN secret has not been set. Please set it in either this repository's secrets or your organization secrets.")
-fi
+# PyPI publishing uses trusted publishing (OIDC), so no PYPI_TOKEN secret is required.
 
 lenErrors=${#errors[@]}
 

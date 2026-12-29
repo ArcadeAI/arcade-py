@@ -120,9 +120,9 @@ the changes aren't made through the automated pipeline, you may want to make rel
 
 ### Publish with a GitHub workflow
 
-You can release to package managers by using [the `Publish PyPI` GitHub action](https://www.github.com/ArcadeAI/arcade-py/actions/workflows/publish-pypi.yml). This requires a setup organization or repository secret to be set up.
+You can release to package managers by using [the `Publish PyPI` GitHub action](https://www.github.com/ArcadeAI/arcade-py/actions/workflows/publish-pypi.yml). It authenticates with PyPI trusted publishing (OIDC), so no PyPI token secret is needed; the project's trusted publisher on pypi.org must name this repository, `publish-pypi.yml` and the `pypi` environment.
 
 ### Publish manually
 
-If you need to manually release a package, you can run the `bin/publish-pypi` script with a `PYPI_TOKEN` set on
-the environment.
+Prefer re-running the `Publish PyPI` workflow. If you must release from a laptop, run the `bin/publish-pypi` script
+with a `PYPI_TOKEN` scoped to `arcadepy` set on the environment, and delete that token on pypi.org afterwards.
