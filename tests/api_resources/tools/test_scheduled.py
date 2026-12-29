@@ -15,15 +15,21 @@ from arcadepy.types.tools import ScheduledGetResponse
 
 base_url = os.environ.get("TEST_API_BASE_URL", "http://127.0.0.1:4010")
 
+skip_not_served = pytest.mark.skip(
+    reason="The Engine API no longer serves this endpoint, so the mock server built from its public spec can't either."
+)
+
 
 class TestScheduled:
     parametrize = pytest.mark.parametrize("client", [False, True], indirect=True, ids=["loose", "strict"])
 
+    @skip_not_served
     @parametrize
     def test_method_list(self, client: Arcade) -> None:
         scheduled = client.tools.scheduled.list()
         assert_matches_type(SyncOffsetPage[ToolExecution], scheduled, path=["response"])
 
+    @skip_not_served
     @parametrize
     def test_method_list_with_all_params(self, client: Arcade) -> None:
         scheduled = client.tools.scheduled.list(
@@ -32,6 +38,7 @@ class TestScheduled:
         )
         assert_matches_type(SyncOffsetPage[ToolExecution], scheduled, path=["response"])
 
+    @skip_not_served
     @parametrize
     def test_raw_response_list(self, client: Arcade) -> None:
         response = client.tools.scheduled.with_raw_response.list()
@@ -41,6 +48,7 @@ class TestScheduled:
         scheduled = response.parse()
         assert_matches_type(SyncOffsetPage[ToolExecution], scheduled, path=["response"])
 
+    @skip_not_served
     @parametrize
     def test_streaming_response_list(self, client: Arcade) -> None:
         with client.tools.scheduled.with_streaming_response.list() as response:
@@ -52,6 +60,7 @@ class TestScheduled:
 
         assert cast(Any, response.is_closed) is True
 
+    @skip_not_served
     @parametrize
     def test_method_get(self, client: Arcade) -> None:
         scheduled = client.tools.scheduled.get(
@@ -59,6 +68,7 @@ class TestScheduled:
         )
         assert_matches_type(ScheduledGetResponse, scheduled, path=["response"])
 
+    @skip_not_served
     @parametrize
     def test_raw_response_get(self, client: Arcade) -> None:
         response = client.tools.scheduled.with_raw_response.get(
@@ -70,6 +80,7 @@ class TestScheduled:
         scheduled = response.parse()
         assert_matches_type(ScheduledGetResponse, scheduled, path=["response"])
 
+    @skip_not_served
     @parametrize
     def test_streaming_response_get(self, client: Arcade) -> None:
         with client.tools.scheduled.with_streaming_response.get(
@@ -96,11 +107,13 @@ class TestAsyncScheduled:
         "async_client", [False, True, {"http_client": "aiohttp"}], indirect=True, ids=["loose", "strict", "aiohttp"]
     )
 
+    @skip_not_served
     @parametrize
     async def test_method_list(self, async_client: AsyncArcade) -> None:
         scheduled = await async_client.tools.scheduled.list()
         assert_matches_type(AsyncOffsetPage[ToolExecution], scheduled, path=["response"])
 
+    @skip_not_served
     @parametrize
     async def test_method_list_with_all_params(self, async_client: AsyncArcade) -> None:
         scheduled = await async_client.tools.scheduled.list(
@@ -109,6 +122,7 @@ class TestAsyncScheduled:
         )
         assert_matches_type(AsyncOffsetPage[ToolExecution], scheduled, path=["response"])
 
+    @skip_not_served
     @parametrize
     async def test_raw_response_list(self, async_client: AsyncArcade) -> None:
         response = await async_client.tools.scheduled.with_raw_response.list()
@@ -118,6 +132,7 @@ class TestAsyncScheduled:
         scheduled = await response.parse()
         assert_matches_type(AsyncOffsetPage[ToolExecution], scheduled, path=["response"])
 
+    @skip_not_served
     @parametrize
     async def test_streaming_response_list(self, async_client: AsyncArcade) -> None:
         async with async_client.tools.scheduled.with_streaming_response.list() as response:
@@ -129,6 +144,7 @@ class TestAsyncScheduled:
 
         assert cast(Any, response.is_closed) is True
 
+    @skip_not_served
     @parametrize
     async def test_method_get(self, async_client: AsyncArcade) -> None:
         scheduled = await async_client.tools.scheduled.get(
@@ -136,6 +152,7 @@ class TestAsyncScheduled:
         )
         assert_matches_type(ScheduledGetResponse, scheduled, path=["response"])
 
+    @skip_not_served
     @parametrize
     async def test_raw_response_get(self, async_client: AsyncArcade) -> None:
         response = await async_client.tools.scheduled.with_raw_response.get(
@@ -147,6 +164,7 @@ class TestAsyncScheduled:
         scheduled = await response.parse()
         assert_matches_type(ScheduledGetResponse, scheduled, path=["response"])
 
+    @skip_not_served
     @parametrize
     async def test_streaming_response_get(self, async_client: AsyncArcade) -> None:
         async with async_client.tools.scheduled.with_streaming_response.get(

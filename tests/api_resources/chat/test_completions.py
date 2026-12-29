@@ -13,6 +13,10 @@ from arcadepy.types import ChatResponse
 
 base_url = os.environ.get("TEST_API_BASE_URL", "http://127.0.0.1:4010")
 
+pytestmark = pytest.mark.skip(
+    reason="The Engine API no longer serves this endpoint, so the mock server built from its public spec can't either."
+)
+
 
 class TestCompletions:
     parametrize = pytest.mark.parametrize("client", [False, True], indirect=True, ids=["loose", "strict"])
